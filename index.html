@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misas en Algeciras · Horarios de todas las parroquias</title>
+<meta name="theme-color" content="#5a1a22">
+<meta name="description" content="Horarios de misa de todas las parroquias de Algeciras. Filtra por día, hora e iglesia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%235a1a22'/><path d='M14 5h4v7h7v4h-7v11h-4V16H7v-4h7z' fill='%23d9b45a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pergamino:#f6eedb;
+    --pergamino-2:#efe3c6;
+    --tinta:#2b1d14;
+    --tinta-suave:#5b4636;
+    --oro:#b8903a;
+    --oro-claro:#d9b45a;
+    --granate:#5a1a22;
+    --granate-2:#7a2430;
+    --azul-mariano:#1f3a68;
+    --azul-2:#2d5192;
+    --verde:#2f5d3a;
+    --sombra:0 10px 30px -12px rgba(60,30,10,.35);
+    --radio:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Cormorant Garamond", Georgia, serif;
+    font-size:19px;
+    color:var(--tinta);
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(217,180,90,.35), transparent 60%),
+      radial-gradient(ellipse at 0% 100%, rgba(90,26,34,.10), transparent 50%),
+      radial-gradient(ellipse at 100% 100%, rgba(31,58,104,.10), transparent 50%),
+      var(--pergamino);
+    min-height:100vh;
+  }
+  body::before{ /* textura de pergamino */
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  main,header,footer{position:relative;z-index:1}
+
+  /* ---------- Vidriera superior ---------- */
+  .vidriera{
+    height:10px;
+    background:linear-gradient(90deg,
+      #7a2430 0 8%, #1f3a68 8% 16%, #d9b45a 16% 20%, #2f5d3a 20% 28%, #7a2430 28% 36%,
+      #2d5192 36% 44%, #d9b45a 44% 48%, #5a1a22 48% 56%, #1f3a68 56% 64%, #d9b45a 64% 68%,
+      #2f5d3a 68% 76%, #7a2430 76% 84%, #2d5192 84% 92%, #d9b45a 92% 100%);
+    box-shadow:0 2px 0 var(--oro) inset, 0 -2px 0 #3a2416 inset;
+  }
+
+  /* ---------- Cabecera ---------- */
+  header.hero{
+    text-align:center;
+    padding:42px 20px 30px;
+    background:
+      linear-gradient(180deg, rgba(90,26,34,.96), rgba(58,16,22,.98));
+    color:var(--pergamino);
+    border-bottom:3px double var(--oro);
+    overflow:hidden;
+  }
+  .hero .rosetón{
+    position:absolute;left:50%;top:50%;width:620px;height:620px;transform:translate(-50%,-50%);
+    opacity:.13;pointer-events:none;animation:girar 240s linear infinite;
+  }
+  @keyframes girar{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .hero-inner{position:relative}
+  .cruz-hero{width:46px;height:64px;margin:0 auto 10px;filter:drop-shadow(0 0 14px rgba(217,180,90,.7))}
+  .hero .kicker{
+    font-family:"Cinzel",serif;letter-spacing:.35em;font-size:.72rem;color:var(--oro-claro);text-transform:uppercase;
+  }
+  .hero h1{
+    font-family:"UnifrakturMaguntia","Cinzel",serif;font-weight:400;
+    font-size:clamp(2.4rem,7vw,4.4rem);margin:.15em 0 .05em;line-height:1;
+    color:#f8e9bf;text-shadow:0 2px 0 #2b0b10, 0 0 30px rgba(217,180,90,.35);
+  }
+  .hero .sub{font-style:italic;font-size:1.15rem;color:#ecdcb6;margin:0}
+  .hero .cita{margin:18px auto 0;max-width:560px;font-size:.98rem;color:#d8c39a}
+  .hero .cita b{font-family:"Cinzel",serif;font-weight:500;font-size:.75rem;letter-spacing:.15em;color:var(--oro-claro)}
+
+  /* ---------- Próxima misa ---------- */
+  .proxima{
+    max-width:980px;margin:-22px auto 0;padding:0 16px;position:relative;z-index:2;
+  }
+  .proxima .caja{
+    display:flex;align-items:center;gap:18px;
+    background:linear-gradient(135deg,#fffaf0,#f3e6c4);
+    border:1px solid var(--oro);border-radius:var(--radio);
+    box-shadow:var(--sombra), 0 0 0 4px rgba(217,180,90,.18);
+    padding:14px 20px;
+  }
+  .vela{width:34px;height:60px;flex:none;position:relative}
+  .vela .llama{
+    position:absolute;left:50%;top:0;width:14px;height:22px;margin-left:-7px;
+    background:radial-gradient(ellipse at 50% 70%, #fff7d0 0 25%, #ffc94a 45%, #ff7b1c 75%, transparent 76%);
+    border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    animation:parpadeo 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;
+    filter:drop-shadow(0 0 8px #ffb84a);
+  }
+  .vela .cera{position:absolute;left:50%;bottom:0;width:18px;height:36px;margin-left:-9px;border-radius:3px 3px 4px 4px;
+    background:linear-gradient(90deg,#efe2c2,#fffaf0 45%,#e3d2a8)}
+  .vela .mecha{position:absolute;left:50%;top:21px;width:2px;height:4px;margin-left:-1px;background:#3a2416}
+  @keyframes parpadeo{
+    0%{transform:scale(1,1) rotate(-2deg)}
+    40%{transform:scale(.92,1.08) rotate(2deg)}
+    100%{transform:scale(1.05,.95) rotate(-1deg)}
+  }
+  .proxima .txt{flex:1;min-width:0}
+  .proxima .etq{font-family:"Cinzel",serif;font-size:.7rem;letter-spacing:.25em;color:var(--granate);text-transform:uppercase}
+  .proxima .que{font-size:1.25rem;font-weight:700;line-height:1.2}
+  .proxima .que .h{color:var(--granate)}
+  .proxima .falta{font-style:italic;color:var(--tinta-suave);font-size:1rem}
+
+  /* ---------- Filtros ---------- */
+  main{max-width:1100px;margin:0 auto;padding:28px 16px 40px}
+  .filtros{
+    background:rgba(255,250,238,.82);backdrop-filter:blur(4px);
+    border:1px solid rgba(184,144,58,.55);border-radius:var(--radio);
+    padding:18px 20px 16px;box-shadow:var(--sombra);
+    position:sticky;top:8px;z-index:5;
+  }
+  .filtros h2{
+    font-family:"Cinzel",serif;font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--granate);
+    margin:0 0 6px;display:flex;align-items:center;gap:8px;
+  }
+  .fila{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed rgba(184,144,58,.35)}
+  .fila:first-of-type{border-top:0}
+  .fila>label,.fila>.lbl{font-family:"Cinzel",serif;font-size:.78rem;letter-spacing:.12em;color:var(--tinta-suave);text-transform:uppercase}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    font:inherit;font-size:1rem;cursor:pointer;
+    border:1px solid rgba(184,144,58,.7);background:#fffaf0;color:var(--tinta);
+    padding:4px 12px;border-radius:999px;transition:all .15s;
+  }
+  .chip:hover{border-color:var(--granate);background:#fff3da}
+  .chip[aria-pressed="true"]{
+    background:linear-gradient(180deg,var(--granate-2),var(--granate));color:#fbeccc;border-color:var(--granate);
+    box-shadow:0 2px 6px -2px rgba(90,26,34,.6), inset 0 0 0 1px rgba(217,180,90,.5);
+  }
+  .chip.hoy{font-weight:700}
+  .chip.dom{color:var(--granate)}
+  .chip.dom[aria-pressed="true"]{color:#fbeccc}
+  .rango{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  select,input[type=search]{
+    font:inherit;font-size:1rem;color:var(--tinta);
+    background:#fffaf0;border:1px solid rgba(184,144,58,.7);border-radius:10px;padding:5px 10px;
+  }
+  select:focus,input:focus,.chip:focus-visible,button:focus-visible{outline:2px solid var(--azul-2);outline-offset:2px}
+  .lugar{display:flex;flex-wrap:wrap;gap:8px}
+  .lugar select{flex:1 1 240px;min-width:0}
+  .lugar input{flex:1 1 200px;min-width:0}
+  .acciones{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed rgba(184,144,58,.35)}
+  .vista{display:inline-flex;border:1px solid var(--oro);border-radius:999px;overflow:hidden}
+  .vista button{font:inherit;font-size:.95rem;border:0;background:#fffaf0;padding:4px 14px;cursor:pointer;color:var(--tinta)}
+  .vista button[aria-pressed="true"]{background:var(--azul-mariano);color:#f6eedb}
+  .limpiar{font:inherit;font-size:.95rem;background:none;border:0;color:var(--granate);text-decoration:underline;cursor:pointer}
+  .contador{font-style:italic;color:var(--tinta-suave)}
+
+  /* ---------- Separador ornamental ---------- */
+  .orn{display:flex;align-items:center;gap:14px;margin:30px 0 16px;color:var(--oro)}
+  .orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+  .orn span{font-family:"Cinzel",serif;letter-spacing:.3em;font-size:.85rem;color:var(--granate);text-transform:uppercase;white-space:nowrap}
+
+  /* ---------- Vista por hora ---------- */
+  .dia-bloque{margin-bottom:26px}
+  .dia-tit{
+    font-family:"Cinzel",serif;font-weight:700;font-size:1.25rem;color:var(--granate);
+    margin:0 0 10px;display:flex;align-items:baseline;gap:10px;
+  }
+  .dia-tit small{font-family:"Cormorant Garamond",serif;font-weight:400;font-style:italic;color:var(--tinta-suave);font-size:1rem}
+  .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+  .misa{
+    display:flex;gap:14px;align-items:center;
+    background:linear-gradient(180deg,#fffdf6,#fbf3df);
+    border:1px solid rgba(184,144,58,.45);border-left:4px solid var(--oro);
+    border-radius:10px;padding:10px 14px;transition:transform .15s, box-shadow .15s;
+  }
+  .misa:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+  .misa.pasada{opacity:.45}
+  .misa.siguiente{border-left-color:var(--granate);box-shadow:0 0 0 2px rgba(122,36,48,.25)}
+  .misa .hora{
+    font-family:"Cinzel",serif;font-weight:700;font-size:1.35rem;color:var(--azul-mariano);min-width:64px;text-align:center;
+  }
+  .misa .info{min-width:0}
+  .misa .nom{font-weight:700;font-size:1.08rem;line-height:1.15}
+  .misa .dir{font-size:.92rem;color:var(--tinta-suave)}
+  .misa .tags{margin-top:2px;display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-family:"Cinzel",serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid}
+  .tag.vig{color:var(--azul-mariano);border-color:var(--azul-2);background:rgba(45,81,146,.08)}
+  .tag.ahora{color:#fff;background:var(--granate);border-color:var(--granate)}
+  .tag.ver{color:#8a5a00;border-color:#c79a3a;background:rgba(217,180,90,.15)}
+
+  /* ---------- Vista por iglesia ---------- */
+  .iglesias{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px}
+  .iglesia{
+    position:relative;background:linear-gradient(180deg,#fffdf6,#f8eed4);
+    border:1px solid rgba(184,144,58,.6);
+    border-radius:150px 150px 12px 12px; /* arco de iglesia */
+    padding:44px 20px 18px;box-shadow:var(--sombra);
+  }
+  .iglesia::before{
+    content:"";position:absolute;inset:6px;border:1px solid rgba(184,144,58,.35);
+    border-radius:144px 144px 8px 8px;pointer-events:none;
+  }
+  .iglesia .cruz{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:26px;height:36px}
+  .iglesia h3{font-family:"Cinzel",serif;font-size:1.05rem;text-align:center;margin:0 0 4px;color:var(--granate);line-height:1.25}
+  .iglesia .dir{text-align:center;font-style:italic;color:var(--tinta-suave);font-size:.95rem;margin-bottom:10px}
+  .iglesia table{width:100%;border-collapse:collapse;font-size:1rem}
+  .iglesia td{padding:4px 6px;border-top:1px dotted rgba(184,144,58,.5);vertical-align:top}
+  .iglesia td:first-child{font-family:"Cinzel",serif;font-size:.78rem;letter-spacing:.06em;width:92px;color:var(--tinta-suave);padding-top:7px}
+  .iglesia tr.es-hoy td{background:rgba(217,180,90,.18)}
+  .iglesia tr.es-hoy td:first-child{color:var(--granate);font-weight:700}
+  .iglesia .h{display:inline-block;margin:1px 6px 1px 0;font-weight:700;color:var(--azul-mariano)}
+  .iglesia .h.vig::after{content:" ✦";color:var(--oro);font-size:.8em}
+  .iglesia .nada{color:#a3927c;font-style:italic}
+  .iglesia .nota{margin-top:10px;font-size:.9rem;color:#7a5a12;background:rgba(217,180,90,.15);border-radius:8px;padding:6px 10px}
+  .iglesia .pie{display:flex;justify-content:center;gap:14px;margin-top:12px}
+  .iglesia a{color:var(--azul-mariano);font-size:.95rem}
+
+  .vacio{text-align:center;padding:40px 10px;color:var(--tinta-suave)}
+  .vacio .icono{font-size:2.4rem;color:var(--oro)}
+
+  /* ---------- Aviso y pie ---------- */
+  .aviso{
+    margin-top:34px;padding:16px 20px;border-radius:var(--radio);
+    background:rgba(31,58,104,.07);border:1px solid rgba(31,58,104,.25);font-size:1rem;color:#24324d;
+  }
+  .aviso b{font-family:"Cinzel",serif;letter-spacing:.08em;font-size:.85rem}
+  footer{
+    text-align:center;padding:30px 16px 40px;color:#d8c39a;
+    background:linear-gradient(180deg,#3a1016,#24090d);border-top:3px double var(--oro);
+  }
+  footer .lat{font-family:"UnifrakturMaguntia",serif;font-size:1.8rem;color:#f2dfb0}
+  footer p{margin:.4em 0}
+  footer a{color:var(--oro-claro)}
+
+  /* nota desplegable de "Confirmar" (funciona con toque en móvil) */
+  details.conf{display:inline}
+  details.conf summary{list-style:none;cursor:pointer;display:inline-block}
+  details.conf summary::-webkit-details-marker{display:none}
+  details.conf[open] .txt-nota{display:block;margin-top:6px;font-size:.88rem;color:#7a5a12;background:rgba(217,180,90,.15);border-radius:8px;padding:6px 10px}
+  .txt-nota{display:none}
+
+  .mas-filtros{display:none}
+  .arriba{
+    position:fixed;right:16px;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;
+    border:1px solid var(--oro);background:linear-gradient(180deg,var(--granate-2),var(--granate));color:#f6dc8e;
+    font-size:1.3rem;cursor:pointer;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .arriba.ver{opacity:1;pointer-events:auto}
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    header.hero{padding:28px 16px 34px}
+    .hero .rosetón{width:420px;height:420px}
+    .cruz-hero{width:34px;height:48px}
+    .hero .sub{font-size:1.05rem}
+    .hero .cita{font-size:.92rem;margin-top:12px}
+    main{padding:20px 12px 80px}
+
+    .proxima{padding:0 12px}
+    .proxima .caja{padding:12px 14px;gap:12px}
+    .proxima .que{font-size:1.08rem}
+    .vela{width:26px;height:50px}
+
+    /* Filtros: barra pegada arriba, días siempre visibles, el resto plegable */
+    .filtros{top:0;margin:0 -12px;border-radius:0 0 var(--radio) var(--radio);border-top:0;padding:10px 12px 10px}
+    .filtros h2{display:none}
+    .fila{grid-template-columns:1fr;gap:6px;padding:6px 0}
+    .fila>label,.fila>.lbl{font-size:.68rem}
+    .fila.dias .lbl{display:none}
+    .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+      margin:0 -12px;padding:2px 12px;scroll-snap-type:x proximity}
+    .chips::-webkit-scrollbar{display:none}
+    .chip{flex:none;min-height:40px;padding:6px 14px;scroll-snap-align:start}
+    .rango{flex-direction:column;align-items:stretch}
+    .rango>span{display:flex;align-items:center;gap:8px}
+    .rango select{flex:1}
+    select,input[type=search]{min-height:42px;font-size:16px} /* 16px evita el zoom de iOS */
+    .lugar select,.lugar input{flex:1 1 100%}
+    .filtros:not(.abierto) .plegable{display:none}
+    .mas-filtros{
+      display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+      font:inherit;font-size:.95rem;background:none;border:0;border-top:1px dashed rgba(184,144,58,.35);
+      color:var(--granate);padding:8px 0 0;margin-top:4px;cursor:pointer;
+    }
+    .mas-filtros .flecha{transition:transform .2s}
+    .filtros.abierto .mas-filtros .flecha{transform:rotate(180deg)}
+    .acciones{gap:8px}
+    .vista{flex:1}
+    .vista button{flex:1;min-height:40px}
+    .contador{order:3;width:100%;text-align:center;font-size:.95rem}
+
+    .orn{margin:22px 0 12px}
+    .dia-tit{font-size:1.1rem;position:sticky;top:var(--alto-filtros,64px);z-index:3;
+      background:linear-gradient(180deg,var(--pergamino) 70%,transparent);padding:6px 0 8px;margin-bottom:4px}
+    .misa{padding:10px 12px;gap:12px}
+    .misa .hora{font-size:1.2rem;min-width:56px}
+    .misa .nom{font-size:1.02rem}
+    .iglesias{gap:26px}
+    .iglesia{padding:40px 16px 16px;border-radius:110px 110px 12px 12px}
+    .iglesia::before{border-radius:104px 104px 8px 8px}
+    .iglesia td:first-child{width:84px}
+    .iglesia .pie{flex-wrap:wrap}
+    .iglesia .pie a{padding:8px 4px}
+    .aviso{font-size:.95rem;padding:14px 16px}
+    footer .lat{font-size:1.5rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero .rosetón,.vela .llama{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="vidriera" aria-hidden="true"></div>
+
+<header class="hero">
+  <!-- Rosetón gótico decorativo -->
+  <svg class="rosetón" viewBox="-100 -100 200 200" aria-hidden="true">
+    <g fill="none" stroke="#d9b45a" stroke-width="1.2">
+      <circle r="96"/><circle r="88"/><circle r="30"/><circle r="12"/>
+      <g id="petalo">
+        <path d="M0-30 C18-50 18-72 0-88 C-18-72-18-50 0-30Z"/>
+        <circle cy="-64" r="9"/>
+        <line y1="-12" y2="-30"/>
+      </g>
+      <use href="#petalo" transform="rotate(30)"/><use href="#petalo" transform="rotate(60)"/>
+      <use href="#petalo" transform="rotate(90)"/><use href="#petalo" transform="rotate(120)"/>
+      <use href="#petalo" transform="rotate(150)"/><use href="#petalo" transform="rotate(180)"/>
+      <use href="#petalo" transform="rotate(210)"/><use href="#petalo" transform="rotate(240)"/>
+      <use href="#petalo" transform="rotate(270)"/><use href="#petalo" transform="rotate(300)"/>
+      <use href="#petalo" transform="rotate(330)"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <svg class="cruz-hero" viewBox="0 0 46 64" aria-hidden="true">
+      <defs><linearGradient id="g-oro" x1="0" x2="1"><stop offset="0" stop-color="#b8903a"/><stop offset=".5" stop-color="#f6dc8e"/><stop offset="1" stop-color="#b8903a"/></linearGradient></defs>
+      <path d="M19 0h8v16h17v8H27v40h-8V24H2v-8h17z" fill="url(#g-oro)"/>
+    </svg>
+    <div class="kicker">Algeciras · Campo de Gibraltar</div>
+    <h1>Horarios de Misa</h1>
+    <p class="sub">Todas las parroquias de la ciudad, en un solo lugar</p>
+    <p class="cita">«Donde dos o tres están reunidos en mi nombre, allí estoy yo en medio de ellos.»<br><b>Mateo 18, 20</b></p>
+  </div>
+</header>
+
+<section class="proxima" aria-live="polite">
+  <div class="caja">
+    <div class="vela" aria-hidden="true"><div class="llama"></div><div class="mecha"></div><div class="cera"></div></div>
+    <div class="txt">
+      <div class="etq">Próxima misa en Algeciras</div>
+      <div class="que" id="prox-que">Buscando…</div>
+      <div class="falta" id="prox-falta"></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="filtros" aria-label="Filtros">
+    <h2>✠ Buscar misa</h2>
+
+    <div class="fila dias">
+      <span class="lbl" id="lbl-dia">Día</span>
+      <div class="chips" id="f-dias" role="group" aria-labelledby="lbl-dia"></div>
+    </div>
+
+    <div class="plegable" id="plegable">
+    <div class="fila">
+      <span class="lbl" id="lbl-hora">Hora</span>
+      <div class="rango">
+        <div class="chips" id="f-franjas" role="group" aria-labelledby="lbl-hora"></div>
+        <span>
+          <label for="f-desde">de</label>
+          <select id="f-desde"></select>
+          <label for="f-hasta">a</label>
+          <select id="f-hasta"></select>
+        </span>
+      </div>
+    </div>
+
+    <div class="fila">
+      <label for="f-iglesia">Lugar</label>
+      <div class="lugar">
+        <select id="f-iglesia"><option value="">Todas las iglesias</option></select>
+        <input type="search" id="f-texto" placeholder="Buscar por nombre o calle…" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="acciones">
+      <div class="vista" role="group" aria-label="Vista">
+        <button type="button" data-vista="hora" aria-pressed="true">Por hora</button>
+        <button type="button" data-vista="iglesia" aria-pressed="false">Por iglesia</button>
+      </div>
+      <span class="contador" id="contador"></span>
+      <button type="button" class="limpiar" id="limpiar">Quitar filtros</button>
+    </div>
+    </div>
+    <button type="button" class="mas-filtros" id="mas-filtros" aria-expanded="false" aria-controls="plegable">
+      <span id="mas-txt">Hora, lugar y vista</span> <span class="flecha">▾</span>
+    </button>
+  </section>
+  <button type="button" class="arriba" id="arriba" aria-label="Volver arriba">✠</button>
+
+  <div id="resultados"></div>
+
+  <div class="aviso">
+    <b>✦ Ten en cuenta</b><br>
+    Son los horarios de <b>invierno</b>. En verano muchas parroquias retrasan la misa de la tarde (normalmente una hora), y en festivos, Navidad o Semana Santa
+    pueden cambiar. Las misas de sábado por la tarde (marcadas como <i>vigilia</i>) cuentan como misa dominical.
+    Los datos están sacados de <a href="https://misas.com.es/algeciras" target="_blank" rel="noopener">misas.com.es</a>,
+    <a href="https://buscarmisas.es/andalucia/algeciras/" target="_blank" rel="noopener">buscarmisas.es</a>,
+    <a href="https://horariosmisas.com/" target="_blank" rel="noopener">horariosmisas.com</a> y el
+    <a href="https://www.obispadocadizyceuta.es/" target="_blank" rel="noopener">Obispado de Cádiz y Ceuta</a>.
+    Si vas a ir, mejor confirma con la parroquia.
+  </div>
+</main>
+
+<footer>
+  <div class="lat">Ite, missa est</div>
+  <p>«Venid a mí todos los que estáis cansados y agobiados, y yo os aliviaré.» — Mateo 11, 28</p>
+  <p style="font-size:.9rem;opacity:.75">Hecho con fe en Algeciras ✠</p>
+</footer>
+
+<script>
+/* =========================================================
+   DATOS
+   Días: 1=lunes … 6=sábado, 0=domingo (como Date.getDay()).
+   Para cambiar un horario, edita solo este bloque.
+   ========================================================= */
+const LV = [1,2,3,4,5];          // lunes a viernes
+const L_V_sinX = [1,2,4,5];      // lunes a viernes menos el miércoles
+const MaV = [2,3,4,5];           // martes a viernes
+
+const IGLESIAS = [
+  { id:"palma", nombre:"Parroquia de Nuestra Señora de la Palma", dir:"C/ Ventura Morón, 2 · Plaza Alta", tel:"956 663 700",
+    misas:[ [LV,"09:30"],[LV,"19:00"],[[6],"09:30"],[[6],"19:00",true],[[0],"10:00"],[[0],"12:00"],[[0],"13:15"] ],
+    nota:"Según otras fuentes, la misa de la mañana es a las 12:00 y el domingo hay misa a las 19:00 en vez de las 13:15." },
+  { id:"europa", nombre:"Capilla de Nuestra Señora de Europa", dir:"Plaza Alta, s/n",
+    misas:[ [LV,"18:00"],[[6],"18:00",true],[[0],"18:00"],[[0],"19:00"] ] },
+  { id:"trinidad", nombre:"Parroquia de la Santísima Trinidad", dir:"Plaza de la Santísima Trinidad, s/n", tel:"956 630 681",
+    misas:[ [MaV,"19:30"],[[6],"19:30",true],[[0],"11:30"],[[0],"13:00"] ],
+    nota:"Los lunes no hay misa. Alguna fuente da solo la misa de las 13:00 el domingo." },
+  { id:"garcia", nombre:"Parroquia de San García Abad", dir:"Av. 28 de Febrero, 2", tel:"956 580 365",
+    misas:[ [L_V_sinX,"19:00"],[[6],"20:00",true],[[0],"11:00"],[[0],"12:30"],[[0],"20:00"] ],
+    nota:"Los horarios cambian según la fuente: otra da de martes a viernes a las 20:00, el sábado a las 21:00 y el domingo a las 10:00, 12:00 y 21:00." },
+  { id:"isidro", nombre:"San Isidro (Salesianos)", dir:"C/ Don Bosco, 27",
+    misas:[ [LV,"09:00"],[LV,"20:00"],[[6],"20:00",true],[[0],"09:30"],[[0],"12:00"],[[0],"20:00"] ] },
+  { id:"jose", nombre:"Parroquia de San José", dir:"C/ del Palmito, 6",
+    misas:[ [LV,"19:30"],[[6],"12:00"],[[6],"19:30",true],[[0],"11:00"],[[0],"12:00"] ] },
+  { id:"antonio", nombre:"Parroquia de San Antonio de Padua", dir:"Plaza de la Constitución, 1",
+    misas:[ [LV,"19:00"],[[6],"19:00",true],[[0],"10:00"],[[0],"12:00"] ] },
+  { id:"miguel", nombre:"Parroquia de San Miguel Arcángel", dir:"C/ La Granja, 1",
+    misas:[ [LV,"07:00"],[LV,"19:00"],[[6],"19:00",true],[[0],"12:00"] ] },
+  { id:"pedro", nombre:"San Pedro y San Francisco Javier", dir:"C/ General Marina, s/n",
+    misas:[ [LV,"19:00"],[[0],"10:30"] ] },
+  { id:"corpus", nombre:"Parroquia del Santísimo Corpus Christi", dir:"C/ Jacinto Benavente, 9",
+    misas:[ [L_V_sinX,"20:00"],[[6],"20:00",true],[[0],"11:00"],[[0],"12:30"] ],
+    nota:"Los miércoles no hay misa." },
+  { id:"carmen", nombre:"Parroquia de Nuestra Señora del Carmen", dir:"Av. Agustín Bálsamo, 4",
+    misas:[ [LV,"19:30"],[[6],"19:30",true],[[0],"10:30"],[[0],"12:30"] ],
+    nota:"El Obispado da como dirección C/ Patriarca Pérez Rodríguez, 44, y dice que en verano la misa de diario pasa a las 20:30." },
+  { id:"milagros", nombre:"Nuestra Señora de los Milagros", dir:"Av. Diputación, 91 · El Rinconcillo",
+    misas:[ [LV,"19:00"],[[0],"11:00"],[[0],"12:30"],[[0],"19:00"] ] },
+  { id:"luz", nombre:"Parroquia de Nuestra Señora de la Luz", dir:"C/ Naturópata Diego Prieto, s/n",
+    misas:[ [MaV,"07:00"],[MaV,"18:30"],[[6],"18:30",true],[[0],"10:30"] ] },
+  { id:"saladillo", nombre:"Parroquia de Santa María del Saladillo", dir:"C/ Federico García Lorca, s/n · El Saladillo",
+    misas:[ [LV,"19:00"],[[6],"19:00",true],[[0],"11:00"] ] },
+  { id:"espiritu", nombre:"Parroquia del Espíritu Santo", dir:"C/ Espíritu Santo, 50",
+    misas:[ [LV,"19:00"],[[6],"19:00",true],[[0],"11:30"] ] },
+  { id:"micaela", nombre:"Parroquia de Santa María Micaela", dir:"C/ Santa María Micaela, s/n",
+    misas:[ [MaV,"19:00"],[[0],"09:00"],[[0],"11:30"] ] },
+  { id:"agustin", nombre:"Parroquia de San Agustín", dir:"Av. Gesto por la Paz, 10",
+    misas:[ [[0],"11:00"] ] },
+];
+
+/* =========================================================
+   LÓGICA
+   ========================================================= */
+const DIAS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const DIAS_CORTO = ["D","L","M","X","J","V","S"];
+const ORDEN_DIAS = [1,2,3,4,5,6,0];
+const FRANJAS = [
+  {id:"manana", txt:"Mañana",   desde:0,  hasta:12},
+  {id:"medio",  txt:"Mediodía", desde:12, hasta:15},
+  {id:"tarde",  txt:"Tarde",    desde:15, hasta:20},
+  {id:"noche",  txt:"Noche",    desde:20, hasta:24},
+];
+const aMin = h => { const [a,b] = h.split(":").map(Number); return a*60+b; };
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+// Aplanar en una lista de misas sueltas
+const MISAS = [];
+IGLESIAS.forEach(ig => ig.misas.forEach(([dias,hora,vig]) =>
+  dias.forEach(d => MISAS.push({ig, dia:d, hora, min:aMin(hora), vigilia:!!vig}))));
+
+const estado = { dias:new Set(), franja:null, desde:0, hasta:24, iglesia:"", texto:"", vista:"hora" };
+
+// --- construir controles ---
+const hoy = new Date().getDay();
+const $dias = document.getElementById("f-dias");
+const btnHoy = crearChip("Hoy", "chip hoy", () => { estado.dias = new Set([new Date().getDay()]); pintar(); });
+$dias.append(btnHoy);
+ORDEN_DIAS.forEach(d => {
+  const b = crearChip(DIAS[d], "chip" + (d===0 ? " dom" : ""), () => {
+    estado.dias.has(d) ? estado.dias.delete(d) : estado.dias.add(d); pintar();
+  });
+  b.dataset.dia = d; b.title = DIAS[d];
+  $dias.append(b);
+});
+const $franjas = document.getElementById("f-franjas");
+FRANJAS.forEach(f => {
+  const b = crearChip(f.txt, "chip", () => {
+    if (estado.franja === f.id) { estado.franja = null; estado.desde = 0; estado.hasta = 24; }
+    else { estado.franja = f.id; estado.desde = f.desde; estado.hasta = f.hasta; }
+    pintar();
+  });
+  b.dataset.franja = f.id; $franjas.append(b);
+});
+const $desde = document.getElementById("f-desde"), $hasta = document.getElementById("f-hasta");
+for (let h=0; h<=24; h++){
+  const t = (h===24 ? "24:00" : String(h).padStart(2,"0")+":00");
+  if (h<24) $desde.add(new Option(t, h));
+  if (h>0)  $hasta.add(new Option(t, h));
+}
+$desde.onchange = () => { estado.desde = +$desde.value; estado.franja = null; if (estado.hasta <= estado.desde) estado.hasta = estado.desde+1; pintar(); };
+$hasta.onchange = () => { estado.hasta = +$hasta.value; estado.franja = null; if (estado.desde >= estado.hasta) estado.desde = estado.hasta-1; pintar(); };
+
+const $iglesia = document.getElementById("f-iglesia");
+[...IGLESIAS].sort((a,b)=>a.nombre.localeCompare(b.nombre,"es")).forEach(ig => $iglesia.add(new Option(ig.nombre, ig.id)));
+$iglesia.onchange = () => { estado.iglesia = $iglesia.value; pintar(); };
+const $texto = document.getElementById("f-texto");
+$texto.oninput = () => { estado.texto = $texto.value; pintar(); };
+
+document.querySelectorAll(".vista button").forEach(b => b.onclick = () => { estado.vista = b.dataset.vista; pintar(); });
+document.getElementById("limpiar").onclick = () => {
+  Object.assign(estado, {dias:new Set(), franja:null, desde:0, hasta:24, iglesia:"", texto:""});
+  $texto.value = ""; pintar();
+};
+
+function crearChip(txt, cls, fn){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = cls; b.textContent = txt; b.setAttribute("aria-pressed","false"); b.onclick = fn;
+  return b;
+}
+
+// --- filtrado ---
+function pasaIglesia(ig){
+  if (estado.iglesia && ig.id !== estado.iglesia) return false;
+  if (estado.texto){
+    const q = norm(estado.texto.trim());
+    if (q && !norm(ig.nombre + " " + ig.dir).includes(q)) return false;
+  }
+  return true;
+}
+function pasaHora(m){ return m.min >= estado.desde*60 && m.min < estado.hasta*60; }
+function filtradas(){
+  return MISAS.filter(m =>
+    (estado.dias.size === 0 || estado.dias.has(m.dia)) && pasaHora(m) && pasaIglesia(m.ig));
+}
+
+// --- utilidades de pintado ---
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mapa = ig => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ig.nombre + ", " + ig.dir.split("·")[0] + ", Algeciras");
+const CRUZ = `<svg class="cruz" viewBox="0 0 26 36" aria-hidden="true"><path d="M10 0h6v9h10v6H16v21h-6V15H0V9h10z" fill="url(#g-oro)" stroke="#8a6a24" stroke-width=".8"/></svg>`;
+
+function siguienteMisa(){
+  const ahora = new Date(), d = ahora.getDay(), min = ahora.getHours()*60 + ahora.getMinutes();
+  for (let i=0; i<8; i++){
+    const dia = (d+i) % 7;
+    const cand = MISAS.filter(m => m.dia===dia && (i>0 || m.min > min)).sort((a,b)=>a.min-b.min);
+    if (cand.length) return { m:cand[0], enDias:i, faltan:(i*1440 + cand[0].min) - min,
+                              mismas: cand.filter(x=>x.min===cand[0].min) };
+  }
+  return null;
+}
+
+function pintarProxima(){
+  const s = siguienteMisa(), $q = document.getElementById("prox-que"), $f = document.getElementById("prox-falta");
+  if (!s){ $q.textContent = "No hay misas cargadas"; $f.textContent=""; return; }
+  const cuando = s.enDias===0 ? "hoy" : s.enDias===1 ? "mañana" : "el " + DIAS[s.m.dia].toLowerCase();
+  const nombres = s.mismas.map(x=>x.ig.nombre);
+  $q.innerHTML = `<span class="h">${s.m.hora}</span> ${cuando} · ${esc(nombres[0])}` +
+    (nombres.length>1 ? ` <span style="font-weight:400;font-style:italic">y ${nombres.length-1} más</span>` : "");
+  const h = Math.floor(s.faltan/60), m = s.faltan%60;
+  $f.textContent = "Empieza dentro de " + (h ? h + " h " : "") + m + " min";
+}
+
+function pintar(){
+  // estado visual de controles
+  const sinDias = estado.dias.size === 0;
+  $dias.querySelectorAll("[data-dia]").forEach(b => b.setAttribute("aria-pressed", estado.dias.has(+b.dataset.dia)));
+  btnHoy.setAttribute("aria-pressed", estado.dias.size===1 && estado.dias.has(new Date().getDay()));
+  $franjas.querySelectorAll("[data-franja]").forEach(b => b.setAttribute("aria-pressed", estado.franja===b.dataset.franja));
+  $desde.value = estado.desde; $hasta.value = estado.hasta; $iglesia.value = estado.iglesia;
+  document.querySelectorAll(".vista button").forEach(b => b.setAttribute("aria-pressed", estado.vista===b.dataset.vista));
+
+  const lista = filtradas();
+  const nIg = new Set(lista.map(m=>m.ig.id)).size;
+  document.getElementById("contador").textContent =
+    lista.length ? `${lista.length} misa${lista.length>1?"s":""} en ${nIg} iglesia${nIg>1?"s":""}` : "";
+
+  const $r = document.getElementById("resultados");
+  if (!lista.length){
+    $r.innerHTML = `<div class="vacio"><div class="icono">✠</div><p>No hay misas con esos filtros.<br><i>Prueba con otro día u otra hora.</i></p></div>`;
+    return;
+  }
+  $r.innerHTML = estado.vista === "hora" ? vistaHora(lista, sinDias) : vistaIglesia(lista);
+}
+
+function vistaHora(lista, sinDias){
+  const ahora = new Date(), d = ahora.getDay(), min = ahora.getHours()*60+ahora.getMinutes();
+  const sig = siguienteMisa();
+  // Empezar por hoy para que lo primero que veas sea lo útil
+  const orden = [...Array(7)].map((_,i)=>(d+i)%7).filter(x => lista.some(m=>m.dia===x));
+  return `<div class="orn"><span>Misas por día y hora</span></div>` + orden.map(dia => {
+    const del = lista.filter(m=>m.dia===dia).sort((a,b)=>a.min-b.min || a.ig.nombre.localeCompare(b.ig.nombre,"es"));
+    const etiqueta = dia===d ? "Hoy" : dia===(d+1)%7 ? "Mañana" : "";
+    return `<section class="dia-bloque">
+      <h3 class="dia-tit">${DIAS[dia]} ${etiqueta ? `<small>· ${etiqueta}</small>` : ""} <small>${del.length} misa${del.length>1?"s":""}</small></h3>
+      <div class="lista">${del.map(m => {
+        const pasada = dia===d && m.min <= min;
+        const esSig = sig && sig.enDias===0 && dia===d && m.min===sig.m.min;
+        return `<article class="misa${pasada?" pasada":""}${esSig?" siguiente":""}">
+          <div class="hora">${m.hora}</div>
+          <div class="info">
+            <div class="nom">${esc(m.ig.nombre)}</div>
+            <div class="dir"><a href="${mapa(m.ig)}" target="_blank" rel="noopener" style="color:inherit">${esc(m.ig.dir)}</a></div>
+            <div class="tags">${esSig?`<span class="tag ahora">Próxima</span>`:""}${m.vigilia?`<span class="tag vig">Vigilia dominical</span>`:""}${m.ig.nota?`<details class="conf"><summary class="tag ver" title="${esc(m.ig.nota)}">Confirmar ▾</summary><span class="txt-nota">${esc(m.ig.nota)}</span></details>`:""}</div>
+          </div>
+        </article>`;}).join("")}</div>
+    </section>`;
+  }).join("");
+}
+
+function vistaIglesia(lista){
+  const d = new Date().getDay();
+  const ids = [...new Set(lista.map(m=>m.ig.id))];
+  const igs = IGLESIAS.filter(ig => ids.includes(ig.id));
+  return `<div class="orn"><span>Misas por iglesia</span></div><div class="iglesias">` + igs.map(ig => {
+    const suyas = lista.filter(m=>m.ig===ig);
+    const filas = ORDEN_DIAS.filter(dia => estado.dias.size===0 || estado.dias.has(dia)).map(dia => {
+      const hs = suyas.filter(m=>m.dia===dia).sort((a,b)=>a.min-b.min);
+      return `<tr class="${dia===d?"es-hoy":""}"><td>${DIAS[dia]}</td><td>${
+        hs.length ? hs.map(m=>`<span class="h${m.vigilia?" vig":""}">${m.hora}</span>`).join("") : `<span class="nada">—</span>`}</td></tr>`;
+    }).join("");
+    return `<article class="iglesia">${CRUZ}
+      <h3>${esc(ig.nombre)}</h3>
+      <div class="dir">${esc(ig.dir)}</div>
+      <table>${filas}</table>
+      ${ig.nota ? `<div class="nota">✦ ${esc(ig.nota)}</div>` : ""}
+      <div class="pie"><a href="${mapa(ig)}" target="_blank" rel="noopener">📍 Cómo llegar</a>${ig.tel ? `<a href="tel:${ig.tel.replace(/\s/g,"")}">✆ ${ig.tel}</a>` : ""}</div>
+    </article>`;
+  }).join("") + `</div><p style="text-align:center;font-size:.9rem;color:var(--tinta-suave)">✦ = misa de vigilia (cuenta como dominical)</p>`;
+}
+
+// --- móvil: plegar filtros, botón de volver arriba, altura de la barra ---
+const $filtros = document.querySelector(".filtros"), $mas = document.getElementById("mas-filtros");
+$mas.onclick = () => {
+  const ab = $filtros.classList.toggle("abierto");
+  $mas.setAttribute("aria-expanded", ab);
+  medirFiltros();
+};
+function medirFiltros(){
+  document.documentElement.style.setProperty("--alto-filtros", $filtros.offsetHeight + "px");
+}
+function resumenFiltros(){
+  const p = [];
+  if (estado.franja) p.push(FRANJAS.find(f=>f.id===estado.franja).txt);
+  else if (estado.desde>0 || estado.hasta<24) p.push(`${estado.desde}–${estado.hasta} h`);
+  if (estado.iglesia) p.push("1 iglesia");
+  if (estado.texto.trim()) p.push(`“${estado.texto.trim()}”`);
+  document.getElementById("mas-txt").textContent = p.length ? "Filtros: " + p.join(" · ") : "Hora, lugar y vista";
+}
+const $arriba = document.getElementById("arriba");
+$arriba.onclick = () => window.scrollTo({top:0, behavior:"smooth"});
+let yAlAbrir = 0;
+$mas.addEventListener("click", () => { yAlAbrir = scrollY; });
+addEventListener("scroll", () => {
+  $arriba.classList.toggle("ver", scrollY > 600);
+  // en móvil, si bajas con los filtros abiertos se pliegan solos para no tapar la lista
+  if ($filtros.classList.contains("abierto") && matchMedia("(max-width:640px)").matches && Math.abs(scrollY - yAlAbrir) > 250){
+    $filtros.classList.remove("abierto"); $mas.setAttribute("aria-expanded", false); medirFiltros();
+  }
+}, {passive:true});
+addEventListener("resize", medirFiltros);
+const pintarBase = pintar;
+pintar = function(){ pintarBase(); resumenFiltros(); medirFiltros(); };
+
+pintar();
+pintarProxima();
+setInterval(() => { pintarProxima(); if (estado.vista==="hora") pintar(); }, 60000);
+</script>
+</body>
+</html>
