@@ -257,6 +257,66 @@
 
   .mas-filtros{display:none}
 
+  /* ---------- Tarjetas que se pueden tocar ---------- */
+  .misa,.iglesia{cursor:pointer}
+  .misa:focus-visible,.iglesia:focus-visible{outline:2px solid var(--azul-2);outline-offset:3px}
+  .misa .toca{margin-left:auto;flex:none;color:var(--oro);font-size:1.3rem;line-height:1}
+  .iglesia .ver-ficha{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:0;color:var(--granate);text-decoration:underline;padding:0}
+
+  /* ---------- Ficha de la iglesia (ventana) ---------- */
+  body:has(dialog[open]){overflow:hidden}
+  .ficha{
+    padding:0;border:1px solid var(--oro);border-radius:18px;background:#fffaf0;color:var(--tinta);
+    width:calc(100% - 32px);max-width:560px;max-height:calc(100dvh - 32px);overflow:auto;
+    box-shadow:0 30px 80px -20px rgba(36,9,13,.7);font-size:1.05rem;
+  }
+  .ficha::backdrop{background:rgba(36,9,13,.62);backdrop-filter:blur(2px)}
+  .ficha[open]{animation:subir .22s ease-out}
+  @keyframes subir{from{transform:translateY(18px);opacity:0}}
+  .ficha-cab{
+    position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:flex-start;
+    padding:14px 14px 12px 18px;color:var(--pergamino);
+    background:linear-gradient(180deg,var(--granate-2),var(--granate));border-bottom:2px solid var(--oro);
+  }
+  .ficha-cab h3{font-family:"Cinzel",serif;font-size:1.05rem;margin:0;line-height:1.25;color:#f8e9bf}
+  .ficha-cab .d{font-style:italic;font-size:.95rem;color:#ecdcb6}
+  .ficha-cab .t{flex:1;min-width:0}
+  .cerrar{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,180,90,.7);background:rgba(0,0,0,.15);color:#f6dc8e;font-size:1.4rem;cursor:pointer;line-height:1}
+  .mapa-wrap{position:relative;background:#e8dcbc;height:260px}
+  .mapa-wrap iframe{display:block;width:100%;height:100%;border:0}
+  .capas{position:absolute;right:10px;bottom:10px;display:inline-flex;border:1px solid var(--oro);border-radius:999px;overflow:hidden;box-shadow:var(--sombra)}
+  .capas button{font:inherit;font-size:.9rem;border:0;background:#fffaf0;color:var(--tinta);padding:5px 12px;cursor:pointer}
+  .capas button[aria-pressed="true"]{background:var(--azul-mariano);color:#f6eedb}
+  .ficha-in{padding:14px 18px 18px}
+  .botones{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{
+    font:inherit;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none;
+    border:1px solid rgba(184,144,58,.8);background:#fffdf6;color:var(--tinta);flex:1 1 auto;
+  }
+  .btn:hover{border-color:var(--granate);background:#fff3da}
+  .btn.prim{background:linear-gradient(180deg,var(--azul-2),var(--azul-mariano));color:#f6eedb;border-color:var(--azul-mariano)}
+  .btn.gran{background:linear-gradient(180deg,var(--granate-2),var(--granate));color:#fbeccc;border-color:var(--granate)}
+  .ficha h4{font-family:"Cinzel",serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--granate);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+  .ficha h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--oro),transparent)}
+  .cal{background:linear-gradient(135deg,#fffaf0,#f3e6c4);border:1px solid var(--oro);border-radius:14px;padding:12px 14px}
+  .cal .elegida{font-size:1.15rem;font-weight:700;line-height:1.2}
+  .cal .elegida .h{color:var(--granate)}
+  .cal .cuando{font-style:italic;color:var(--tinta-suave);font-size:.98rem;margin-bottom:8px}
+  .cal label.rep{display:flex;align-items:center;gap:8px;margin:4px 0 10px;cursor:pointer}
+  .cal label.rep input{width:20px;height:20px;accent-color:var(--granate)}
+  .cal .pista{font-size:.9rem;color:var(--tinta-suave);margin:8px 0 0}
+  .horario{width:100%;border-collapse:collapse}
+  .horario td{padding:4px 6px;border-top:1px dotted rgba(184,144,58,.5);vertical-align:middle}
+  .horario td:first-child{font-family:"Cinzel",serif;font-size:.78rem;letter-spacing:.06em;width:96px;color:var(--tinta-suave)}
+  .horario tr.es-hoy td{background:rgba(217,180,90,.18)}
+  .hbtn{font:inherit;font-weight:700;font-size:1rem;color:var(--azul-mariano);background:#fffdf6;border:1px solid rgba(184,144,58,.6);border-radius:999px;padding:3px 10px;margin:2px 4px 2px 0;cursor:pointer;min-height:34px}
+  .hbtn.vig::after{content:" ✦";color:var(--oro);font-size:.8em}
+  .hbtn[aria-pressed="true"]{background:linear-gradient(180deg,var(--granate-2),var(--granate));color:#fbeccc;border-color:var(--granate)}
+  .ficha .nota{margin-top:12px;font-size:.92rem;color:#7a5a12;background:rgba(217,180,90,.15);border-radius:8px;padding:6px 10px}
+  .ficha .tel{margin-top:12px;text-align:center}
+  .ficha .tel a{color:var(--azul-mariano)}
+
   /* ---------- Instalar como app ---------- */
   .instalar{max-width:980px;margin:12px auto 0;padding:0 16px;text-align:center}
   .instalar[hidden]{display:none}
@@ -342,6 +402,11 @@
     .iglesia .pie{flex-wrap:wrap}
     .iglesia .pie a{padding:8px 4px}
     .aviso{font-size:.95rem;padding:14px 16px}
+    /* la ficha sube desde abajo como en las apps */
+    .ficha{width:100%;max-width:none;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:92dvh;
+      padding-bottom:env(safe-area-inset-bottom)}
+    .mapa-wrap{height:220px}
+    .ficha-in{padding:12px 14px 18px}
     footer .lat{font-size:1.5rem}
   }
   @media (prefers-reduced-motion:reduce){
@@ -453,6 +518,42 @@
     </button>
   </section>
   <button type="button" class="arriba" id="arriba" aria-label="Volver arriba">✠</button>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="fi-nom">
+    <div class="ficha-cab">
+      <div class="t"><h3 id="fi-nom"></h3><div class="d" id="fi-dir"></div></div>
+      <button type="button" class="cerrar" id="fi-cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <div class="mapa-wrap">
+      <iframe id="fi-mapa" title="Mapa de la iglesia" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="capas" role="group" aria-label="Tipo de mapa">
+        <button type="button" data-capa="k" aria-pressed="true">Satélite</button>
+        <button type="button" data-capa="" aria-pressed="false">Mapa</button>
+      </div>
+    </div>
+    <div class="ficha-in">
+      <div class="botones">
+        <a class="btn prim" id="fi-ir" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+        <a class="btn" id="fi-fotos" target="_blank" rel="noopener">📷 Fotos en Google Maps</a>
+      </div>
+
+      <h4>📅 Apuntar en el calendario</h4>
+      <div class="cal">
+        <div class="elegida" id="fi-elegida"></div>
+        <div class="cuando" id="fi-cuando"></div>
+        <label class="rep"><input type="checkbox" id="fi-repetir"> Repetir todas las semanas</label>
+        <div class="botones">
+          <a class="btn gran" id="fi-gcal" target="_blank" rel="noopener">Google Calendar</a>
+          <button type="button" class="btn" id="fi-ics">Calendario del móvil</button>
+        </div>
+        <p class="pista">«Calendario del móvil» sirve para iPhone, Outlook y otros, y te avisa 30 min antes. Toca otra hora de abajo para cambiar de misa.</p>
+      </div>
+
+      <h4>Horario</h4>
+      <table class="horario" id="fi-horario"></table>
+      <div id="fi-extra"></div>
+    </div>
+  </dialog>
 
   <div id="resultados"></div>
 
@@ -673,13 +774,14 @@ function vistaHora(lista, sinDias){
       <div class="lista">${del.map(m => {
         const pasada = dia===d && m.min <= min;
         const esSig = sig && sig.enDias===0 && dia===d && m.min===sig.m.min;
-        return `<article class="misa${pasada?" pasada":""}${esSig?" siguiente":""}">
+        return `<article class="misa${pasada?" pasada":""}${esSig?" siguiente":""}" tabindex="0" data-ig="${m.ig.id}" data-dia="${m.dia}" data-hora="${m.hora}" title="Ver mapa y apuntar en el calendario">
           <div class="hora">${m.hora}</div>
           <div class="info">
             <div class="nom">${esc(m.ig.nombre)}</div>
             <div class="dir"><a href="${mapa(m.ig)}" target="_blank" rel="noopener" style="color:inherit">${esc(m.ig.dir)}</a></div>
             <div class="tags">${esSig?`<span class="tag ahora">Próxima</span>`:""}${m.vigilia?`<span class="tag vig">Vigilia dominical</span>`:""}${m.ig.nota?`<details class="conf"><summary class="tag ver" title="${esc(m.ig.nota)}">Confirmar ▾</summary><span class="txt-nota">${esc(m.ig.nota)}</span></details>`:""}</div>
           </div>
+          <span class="toca" aria-hidden="true">›</span>
         </article>`;}).join("")}</div>
     </section>`;
   }).join("");
@@ -696,12 +798,12 @@ function vistaIglesia(lista){
       return `<tr class="${dia===d?"es-hoy":""}"><td>${DIAS[dia]}</td><td>${
         hs.length ? hs.map(m=>`<span class="h${m.vigilia?" vig":""}">${m.hora}</span>`).join("") : `<span class="nada">—</span>`}</td></tr>`;
     }).join("");
-    return `<article class="iglesia">${CRUZ}
+    return `<article class="iglesia" tabindex="0" data-ig="${ig.id}">${CRUZ}
       <h3>${esc(ig.nombre)}</h3>
       <div class="dir">${esc(ig.dir)}</div>
       <table>${filas}</table>
       ${ig.nota ? `<div class="nota">✦ ${esc(ig.nota)}</div>` : ""}
-      <div class="pie"><a href="${mapa(ig)}" target="_blank" rel="noopener">📍 Cómo llegar</a>${ig.tel ? `<a href="tel:${ig.tel.replace(/\s/g,"")}">✆ ${ig.tel}</a>` : ""}</div>
+      <div class="pie"><button type="button" class="ver-ficha">🗺️ Mapa y calendario</button><a href="${mapa(ig)}" target="_blank" rel="noopener">📍 Cómo llegar</a>${ig.tel ? `<a href="tel:${ig.tel.replace(/\s/g,"")}">✆ ${ig.tel}</a>` : ""}</div>
     </article>`;
   }).join("") + `</div><p style="text-align:center;font-size:.9rem;color:var(--tinta-suave)">✦ = misa de vigilia (cuenta como dominical)</p>`;
 }
@@ -738,6 +840,139 @@ addEventListener("scroll", () => {
 addEventListener("resize", medirFiltros);
 const pintarBase = pintar;
 pintar = function(){ pintarBase(); resumenFiltros(); medirFiltros(); };
+
+// --- Ficha de la iglesia: mapa, cómo llegar y calendario ---
+const $ficha = document.getElementById("ficha");
+const fi = { ig:null, misa:null, capa:"k" };
+const lugarDe = ig => ig.nombre + ", " + ig.dir.split("·")[0].trim() + ", Algeciras";
+const dos = n => String(n).padStart(2,"0");
+const fmtCal = f => `${f.getFullYear()}${dos(f.getMonth()+1)}${dos(f.getDate())}T${dos(f.getHours())}${dos(f.getMinutes())}00`;
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+function proximaFecha(m){
+  const ahora = new Date(), f = new Date(ahora), [h,mi] = m.hora.split(":").map(Number);
+  f.setHours(h, mi, 0, 0);
+  let suma = (m.dia - ahora.getDay() + 7) % 7;
+  if (suma === 0 && f <= ahora) suma = 7;
+  f.setDate(f.getDate() + suma);
+  return f;
+}
+
+function abrirFicha(igId, dia, hora){
+  const ig = IGLESIAS.find(x => x.id === igId); if (!ig) return;
+  const suyas = MISAS.filter(m => m.ig === ig);
+  let m = dia != null ? suyas.find(x => x.dia === +dia && x.hora === hora) : null;
+  if (!m) m = suyas.slice().sort((a,b) => proximaFecha(a) - proximaFecha(b))[0];   // la próxima de esa iglesia
+  fi.ig = ig; fi.misa = m;
+  document.getElementById("fi-nom").textContent = ig.nombre;
+  document.getElementById("fi-dir").textContent = ig.dir;
+  const q = encodeURIComponent(lugarDe(ig));
+  document.getElementById("fi-ir").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
+  document.getElementById("fi-fotos").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+  pintarMapa();
+  document.getElementById("fi-repetir").checked = false;
+  document.getElementById("fi-extra").innerHTML =
+    (ig.nota ? `<div class="nota">✦ ${esc(ig.nota)}</div>` : "") +
+    (ig.tel ? `<div class="tel"><a href="tel:${ig.tel.replace(/\s/g,"")}">✆ Llamar a la parroquia: ${ig.tel}</a></div>` : "");
+  pintarFicha();
+  if (!$ficha.open){ $ficha.showModal(); history.pushState({ficha:true}, ""); }
+  $ficha.scrollTop = 0;
+}
+
+function pintarMapa(){
+  document.getElementById("fi-mapa").src =
+    `https://maps.google.com/maps?q=${encodeURIComponent(lugarDe(fi.ig))}&t=${fi.capa}&z=18&hl=es&ie=UTF8&iwloc=&output=embed`;
+  $ficha.querySelectorAll("[data-capa]").forEach(b => b.setAttribute("aria-pressed", b.dataset.capa === fi.capa));
+}
+
+function pintarFicha(){
+  const ig = fi.ig, m = fi.misa, hoyD = new Date().getDay();
+  document.getElementById("fi-horario").innerHTML = ORDEN_DIAS.map(dia => {
+    const hs = MISAS.filter(x => x.ig === ig && x.dia === dia).sort((a,b) => a.min - b.min);
+    return `<tr class="${dia===hoyD?"es-hoy":""}"><td>${DIAS[dia]}</td><td>${hs.length ? hs.map(x =>
+      `<button type="button" class="hbtn${x.vigilia?" vig":""}" data-dia="${x.dia}" data-hora="${x.hora}" aria-pressed="${x===m}">${x.hora}</button>`).join("")
+      : `<span class="nada" style="color:#a3927c;font-style:italic">—</span>`}</td></tr>`;
+  }).join("");
+  const f = proximaFecha(m), dias = Math.round((new Date(f).setHours(0,0,0,0) - new Date().setHours(0,0,0,0)) / 864e5);
+  const cuando = dias===0 ? "hoy" : dias===1 ? "mañana" : "el " + DIAS[m.dia].toLowerCase();
+  document.getElementById("fi-elegida").innerHTML = `Misa del ${DIAS[m.dia].toLowerCase()} a las <span class="h">${m.hora}</span>`;
+  document.getElementById("fi-cuando").textContent =
+    `La próxima es ${cuando}, ${f.getDate()} de ${MESES[f.getMonth()]}` + (m.vigilia ? " · vigilia dominical" : "");
+  actualizarGcal();
+}
+
+function datosEvento(){
+  const m = fi.misa, ini = proximaFecha(m), fin = new Date(ini.getTime() + 45*60000);
+  return { m, ini, fin, titulo:"Misa · " + fi.ig.nombre, lugar:lugarDe(fi.ig),
+    detalle:"Horario de invierno sacado de https://mentahelada.github.io/misas-algeciras/ — si puedes, confírmalo con la parroquia." +
+      (fi.ig.tel ? " Teléfono: " + fi.ig.tel : ""),
+    semanal: document.getElementById("fi-repetir").checked };
+}
+
+function actualizarGcal(){
+  const e = datosEvento();
+  const p = new URLSearchParams({ action:"TEMPLATE", text:e.titulo, dates:fmtCal(e.ini)+"/"+fmtCal(e.fin),
+    ctz:"Europe/Madrid", location:e.lugar, details:e.detalle });
+  if (e.semanal) p.set("recur", "RRULE:FREQ=WEEKLY");
+  document.getElementById("fi-gcal").href = "https://calendar.google.com/calendar/render?" + p.toString();
+}
+
+function descargarIcs(){
+  const e = datosEvento(), t = s => s.replace(/([\\,;])/g, "\\$1");
+  const ahora = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const L = [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Misas Algeciras//ES","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+    "BEGIN:VTIMEZONE","TZID:Europe/Madrid",
+    "BEGIN:DAYLIGHT","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","TZNAME:CEST","DTSTART:19700329T020000","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","END:DAYLIGHT",
+    "BEGIN:STANDARD","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","TZNAME:CET","DTSTART:19701025T030000","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","END:STANDARD",
+    "END:VTIMEZONE",
+    "BEGIN:VEVENT",
+    `UID:${fi.ig.id}-${e.m.dia}-${e.m.hora.replace(":","")}-${ahora}@misas-algeciras`,
+    "DTSTAMP:" + ahora,
+    "DTSTART;TZID=Europe/Madrid:" + fmtCal(e.ini),
+    "DTEND;TZID=Europe/Madrid:" + fmtCal(e.fin),
+    ...(e.semanal ? ["RRULE:FREQ=WEEKLY"] : []),
+    "SUMMARY:" + t(e.titulo), "LOCATION:" + t(e.lugar), "DESCRIPTION:" + t(e.detalle),
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:" + t(e.titulo),"TRIGGER:-PT30M","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"];
+  const blob = new Blob([L.join("\r\n") + "\r\n"], {type:"text/calendar;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `misa-${fi.ig.id}-${DIAS[e.m.dia].toLowerCase()}-${e.m.hora.replace(":","h")}.ics`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+
+// abrir al tocar una misa o una iglesia (salvo si se toca un enlace o el desplegable de "Confirmar")
+const $res = document.getElementById("resultados");
+$res.addEventListener("click", ev => {
+  if (ev.target.closest("a, summary, details")) return;
+  const t = ev.target.closest("[data-ig]"); if (!t) return;
+  abrirFicha(t.dataset.ig, t.dataset.dia, t.dataset.hora);
+});
+$res.addEventListener("keydown", ev => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches("article[data-ig]")){
+    ev.preventDefault(); abrirFicha(ev.target.dataset.ig, ev.target.dataset.dia, ev.target.dataset.hora);
+  }
+});
+// la caja de "Próxima misa" también abre la ficha
+document.querySelector(".proxima .caja").style.cursor = "pointer";
+document.querySelector(".proxima .caja").onclick = () => {
+  const s = siguienteMisa(); if (s) abrirFicha(s.m.ig.id, s.m.dia, s.m.hora);
+};
+document.getElementById("fi-horario").addEventListener("click", ev => {
+  const b = ev.target.closest(".hbtn"); if (!b) return;
+  fi.misa = MISAS.find(x => x.ig === fi.ig && x.dia === +b.dataset.dia && x.hora === b.dataset.hora);
+  pintarFicha();
+});
+$ficha.querySelectorAll("[data-capa]").forEach(b => b.onclick = () => { fi.capa = b.dataset.capa; pintarMapa(); });
+document.getElementById("fi-repetir").onchange = actualizarGcal;
+document.getElementById("fi-ics").onclick = descargarIcs;
+document.getElementById("fi-cerrar").onclick = () => $ficha.close();
+$ficha.addEventListener("click", ev => { if (ev.target === $ficha) $ficha.close(); });   // tocar fuera cierra
+// el botón "atrás" del móvil cierra la ficha en vez de salir de la web
+$ficha.addEventListener("close", () => { if (history.state && history.state.ficha) history.back(); });
+addEventListener("popstate", () => { if ($ficha.open) $ficha.close(); });
 
 // --- App instalable (PWA) ---
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
