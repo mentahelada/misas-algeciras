@@ -2,11 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Misas en Algeciras · Horarios de todas las parroquias</title>
 <meta name="theme-color" content="#5a1a22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Misas Algeciras">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Horarios de misa de todas las parroquias de Algeciras. Filtra por día, hora e iglesia.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%235a1a22'/><path d='M14 5h4v7h7v4h-7v11h-4V16H7v-4h7z' fill='%23d9b45a'/></svg>">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -249,6 +256,30 @@
   .txt-nota{display:none}
 
   .mas-filtros{display:none}
+
+  /* ---------- Instalar como app ---------- */
+  .instalar{max-width:980px;margin:12px auto 0;padding:0 16px;text-align:center}
+  .instalar[hidden]{display:none}
+  .btn-instalar{
+    font:inherit;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(180deg,var(--azul-2),var(--azul-mariano));color:#f6eedb;
+    border:1px solid var(--oro);border-radius:999px;padding:8px 20px;min-height:44px;box-shadow:var(--sombra);
+  }
+  .btn-instalar img{width:22px;height:22px;border-radius:5px}
+  .ayuda-ios{
+    margin:10px auto 0;max-width:420px;text-align:left;font-size:1rem;
+    background:#fffaf0;border:1px solid var(--oro);border-radius:12px;padding:12px 16px;box-shadow:var(--sombra);
+  }
+  .ayuda-ios ol{margin:6px 0 0;padding-left:22px}
+  .ayuda-ios .ic{display:inline-block;border:1px solid var(--tinta-suave);border-radius:5px;padding:0 5px;font-size:.9em}
+
+  /* Cuando se abre como app: respetar la muesca/isla del móvil */
+  @media (display-mode: standalone){
+    body{border-top:env(safe-area-inset-top) solid #5a1a22;padding-bottom:env(safe-area-inset-bottom)}
+    body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#5a1a22;z-index:20}
+    .filtros{top:env(safe-area-inset-top)}
+    .arriba{bottom:calc(16px + env(safe-area-inset-bottom))}
+  }
   .arriba{
     position:fixed;right:16px;bottom:16px;z-index:10;width:48px;height:48px;border-radius:50%;
     border:1px solid var(--oro);background:linear-gradient(180deg,var(--granate-2),var(--granate));color:#f6dc8e;
@@ -360,6 +391,20 @@
       <div class="que" id="prox-que">Buscando…</div>
       <div class="falta" id="prox-falta"></div>
     </div>
+  </div>
+</section>
+
+<section class="instalar" id="instalar" hidden>
+  <button type="button" class="btn-instalar" id="btn-instalar">
+    <img src="icons/icon-192.png" alt=""> Instalar la app en el móvil
+  </button>
+  <div class="ayuda-ios" id="ayuda-ios" hidden>
+    <b>En iPhone / iPad (Safari):</b>
+    <ol>
+      <li>Pulsa el botón <span class="ic">Compartir ⬆︎</span> de abajo.</li>
+      <li>Elige <b>«Añadir a pantalla de inicio»</b>.</li>
+      <li>Pulsa <b>Añadir</b>. ¡Listo! ✠</li>
+    </ol>
   </div>
 </section>
 
@@ -693,6 +738,27 @@ addEventListener("scroll", () => {
 addEventListener("resize", medirFiltros);
 const pintarBase = pintar;
 pintar = function(){ pintarBase(); resumenFiltros(); medirFiltros(); };
+
+// --- App instalable (PWA) ---
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js");
+}
+(function(){
+  const yaEsApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (yaEsApp) return;
+  const $box = document.getElementById("instalar"), $btn = document.getElementById("btn-instalar"), $ios = document.getElementById("ayuda-ios");
+  const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let aviso = null;
+  // Android / Chrome / Edge: el navegador nos deja lanzar su ventana de instalar
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); aviso = e; $box.hidden = false; });
+  addEventListener("appinstalled", () => { $box.hidden = true; });
+  // iPhone: no hay ventana automática, mostramos los pasos
+  if (esIOS) $box.hidden = false;
+  $btn.onclick = async () => {
+    if (aviso) { aviso.prompt(); await aviso.userChoice; aviso = null; $box.hidden = true; }
+    else $ios.hidden = !$ios.hidden;
+  };
+})();
 
 pintar();
 pintarProxima();
