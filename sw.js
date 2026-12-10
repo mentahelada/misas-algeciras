@@ -1,6 +1,6 @@
 // Service worker: permite abrir la app sin conexión.
 // Si cambias index.html, sube el número de VERSION para que los móviles descarguen lo nuevo.
-const VERSION = "misas-v2";
+const VERSION = "misas-v3";
 const BASE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-180.png"];
 
 self.addEventListener("install", e => {

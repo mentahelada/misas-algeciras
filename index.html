@@ -198,6 +198,11 @@
   .misa .info{min-width:0}
   .misa .nom{font-weight:700;font-size:1.08rem;line-height:1.15}
   .misa .dir{font-size:.92rem;color:var(--tinta-suave)}
+  .misa .cura{font-size:.88rem;color:var(--tinta-suave);margin-top:2px}
+  .clero{font-size:.92rem;margin:6px 0 10px;text-align:center}
+  .clero ul{list-style:none;margin:2px 0;padding:0}
+  .clero .cargo{font-style:italic;color:var(--tinta-suave)}
+  .clero .aclara{display:block;font-size:.82rem;font-style:italic;color:var(--tinta-suave);margin-top:4px}
   .misa .tags{margin-top:2px;display:flex;gap:6px;flex-wrap:wrap}
   .tag{font-family:"Cinzel",serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid}
   .tag.vig{color:var(--azul-mariano);border-color:var(--azul-2);background:rgba(45,81,146,.08)}
@@ -559,7 +564,7 @@
 
   <div class="aviso">
     <b>✦ Ten en cuenta</b><br>
-    Son los horarios de <b>invierno</b>. En verano muchas parroquias retrasan la misa de la tarde (normalmente una hora), y en festivos, Navidad o Semana Santa
+    Son los horarios de <b>invierno</b> (revisados el 11 de diciembre de 2026 en la web del Obispado). Junto a cada misa sale el párroco o encargado de la iglesia: el Obispado no publica qué sacerdote celebra cada misa. En verano muchas parroquias retrasan la misa de la tarde (normalmente una hora), y en festivos, Navidad o Semana Santa
     pueden cambiar. Las misas de sábado por la tarde (marcadas como <i>vigilia</i>) cuentan como misa dominical.
     Los datos están sacados de <a href="https://misas.com.es/algeciras" target="_blank" rel="noopener">misas.com.es</a>,
     <a href="https://buscarmisas.es/andalucia/algeciras/" target="_blank" rel="noopener">buscarmisas.es</a>,
@@ -582,49 +587,75 @@
    Para cambiar un horario, edita solo este bloque.
    ========================================================= */
 const LV = [1,2,3,4,5];          // lunes a viernes
-const L_V_sinX = [1,2,4,5];      // lunes a viernes menos el miércoles
 const MaV = [2,3,4,5];           // martes a viernes
+const TODOS = [0,1,2,3,4,5,6];   // todos los días
 
+/* clero: [cargo, nombre]. El Obispado no publica qué sacerdote celebra cada misa;
+   se muestra el clero de la parroquia (horario de invierno, consultado el 11-12-2026). */
 const IGLESIAS = [
   { id:"palma", nombre:"Parroquia de Nuestra Señora de la Palma", dir:"C/ Ventura Morón, 2 · Plaza Alta", tel:"956 663 700",
-    misas:[ [LV,"09:30"],[LV,"19:00"],[[6],"09:30"],[[6],"19:00",true],[[0],"10:00"],[[0],"12:00"],[[0],"13:15"] ],
-    nota:"Según otras fuentes, la misa de la mañana es a las 12:00 y el domingo hay misa a las 19:00 en vez de las 13:15." },
+    clero:[["Administrador parroquial","Rubén Vargas Candón"],["Vicario parroquial","Dominik Kociolek"],["Adscrito","William Ricardo Correa Lorza"]],
+    misas:[ [LV,"09:00"],[LV,"19:00"],[[6],"09:00"],[[6],"12:00"],[[6],"19:00",true],[[0],"09:00"],[[0],"12:00"],[[0],"19:00"] ] },
   { id:"europa", nombre:"Capilla de Nuestra Señora de Europa", dir:"Plaza Alta, s/n",
-    misas:[ [LV,"18:00"],[[6],"18:00",true],[[0],"18:00"],[[0],"19:00"] ] },
+    clero:[["La atiende","Clero de la parroquia de la Palma"]],
+    misas:[ [TODOS,"09:00"] ],
+    nota:"Después de la misa hay exposición del Santísimo hasta las 14:00." },
   { id:"trinidad", nombre:"Parroquia de la Santísima Trinidad", dir:"Plaza de la Santísima Trinidad, s/n", tel:"956 630 681",
-    misas:[ [MaV,"19:30"],[[6],"19:30",true],[[0],"11:30"],[[0],"13:00"] ],
-    nota:"Los lunes no hay misa. Alguna fuente da solo la misa de las 13:00 el domingo." },
+    clero:[["Párroco","P. Antonio Von Elverfeldt, OSST"],["Vicario parroquial","Aurelio Gil de la Casa"]],
+    misas:[ [MaV,"19:30"],[[6],"19:30",true],[[6],"20:30",true],[[0],"12:30"] ],
+    nota:"Los lunes no hay misa. La del sábado a las 20:30 es del Camino Neocatecumenal." },
   { id:"garcia", nombre:"Parroquia de San García Abad", dir:"Av. 28 de Febrero, 2", tel:"956 580 365",
-    misas:[ [L_V_sinX,"19:00"],[[6],"20:00",true],[[0],"11:00"],[[0],"12:30"],[[0],"20:00"] ],
-    nota:"Los horarios cambian según la fuente: otra da de martes a viernes a las 20:00, el sábado a las 21:00 y el domingo a las 10:00, 12:00 y 21:00." },
-  { id:"isidro", nombre:"San Isidro (Salesianos)", dir:"C/ Don Bosco, 27",
-    misas:[ [LV,"09:00"],[LV,"20:00"],[[6],"20:00",true],[[0],"09:30"],[[0],"12:00"],[[0],"20:00"] ] },
-  { id:"jose", nombre:"Parroquia de San José", dir:"C/ del Palmito, 6",
-    misas:[ [LV,"19:30"],[[6],"12:00"],[[6],"19:30",true],[[0],"11:00"],[[0],"12:00"] ] },
-  { id:"antonio", nombre:"Parroquia de San Antonio de Padua", dir:"Plaza de la Constitución, 1",
-    misas:[ [LV,"19:00"],[[6],"19:00",true],[[0],"10:00"],[[0],"12:00"] ] },
-  { id:"miguel", nombre:"Parroquia de San Miguel Arcángel", dir:"C/ La Granja, 1",
+    clero:[["Párroco","Miguel Ángel Ventura Naranjo"]],
+    misas:[ [MaV,"19:00"],[[6],"20:00",true],[[0],"11:00"],[[0],"12:30"],[[0],"20:00"] ],
+    dudosa:true, nota:"El Obispado no tiene publicado su horario: es el de horariosmisas.com. Los lunes no hay misa." },
+  { id:"isidro", nombre:"María Auxiliadora y San Isidro (Salesianos)", dir:"C/ Don Bosco, 27", tel:"956 664 484",
+    clero:[["Párroco","Francisco Javier Cánovas Rodríguez, SDB"],["Vicario parroquial","Francisco Javier Bereau Andiarena"]],
+    misas:[ [LV,"20:00"],[[6],"09:00"],[[6],"20:00",true],[[0],"12:00"],[[0],"20:00"] ] },
+  { id:"jose", nombre:"Parroquia de San José", dir:"C/ del Palmito, 6", tel:"956 665 793",
+    clero:[["Administrador parroquial","Daniel Díaz Sáenz"]],
+    misas:[ [LV,"19:00"],[[6],"17:30",true],[[6],"19:00",true],[[0],"11:00"] ],
+    nota:"La misa del sábado a las 17:30 es la de los catecúmenos." },
+  { id:"antonio", nombre:"Parroquia de San Antonio de Padua", dir:"Plaza de la Constitución, 1", tel:"956 667 287",
+    clero:[["Párroco","Juan Carlos Ruiz Pizarro"]],
+    misas:[ [[1,3,4,5],"19:00"],[[6],"19:00",true],[[0],"10:00"],[[0],"12:00"] ],
+    nota:"Los martes no hay misa. Los jueves, Hora Santa de 19:45 a 20:45." },
+  { id:"miguel", nombre:"Parroquia de San Miguel Arcángel", dir:"C/ La Granja, 1", tel:"956 660 671",
+    clero:[["Administrador parroquial","Daniel Díaz Sáenz"]],
     misas:[ [LV,"07:00"],[LV,"19:00"],[[6],"19:00",true],[[0],"12:00"] ] },
-  { id:"pedro", nombre:"San Pedro y San Francisco Javier", dir:"C/ General Marina, s/n",
-    misas:[ [LV,"19:00"],[[0],"10:30"] ] },
-  { id:"corpus", nombre:"Parroquia del Santísimo Corpus Christi", dir:"C/ Jacinto Benavente, 9",
-    misas:[ [L_V_sinX,"20:00"],[[6],"20:00",true],[[0],"11:00"],[[0],"12:30"] ],
-    nota:"Los miércoles no hay misa." },
-  { id:"carmen", nombre:"Parroquia de Nuestra Señora del Carmen", dir:"Av. Agustín Bálsamo, 4",
+  { id:"pedro", nombre:"San Pedro y San Francisco Javier", dir:"C/ General Marina, s/n", tel:"956 602 130",
+    clero:[["Administrador parroquial","Mario León Parra García"]],
+    misas:[ [MaV,"18:00"],[[6],"19:00",true],[[0],"11:00"] ],
+    nota:"Los lunes no hay misa." },
+  { id:"corpus", nombre:"Parroquia del Santísimo Corpus Christi", dir:"C/ Jacinto Benavente, 9", tel:"956 660 075",
+    clero:[["Párroco","Antonio Jesús Garrido Rodríguez"]],
+    misas:[ [MaV,"20:00"],[[6],"20:00",true],[[0],"11:00"] ],
+    nota:"Los lunes no hay misa." },
+  { id:"carmen", nombre:"Parroquia de Nuestra Señora del Carmen", dir:"Av. Agustín Bálsamo, 4", tel:"956 665 832",
+    clero:[["Párroco","Sante Zanetti"],["Vicario parroquial","Luis Hernán Olivos Aguilar"]],
     misas:[ [LV,"19:30"],[[6],"19:30",true],[[0],"10:30"],[[0],"12:30"] ],
-    nota:"El Obispado da como dirección C/ Patriarca Pérez Rodríguez, 44, y dice que en verano la misa de diario pasa a las 20:30." },
-  { id:"milagros", nombre:"Nuestra Señora de los Milagros", dir:"Av. Diputación, 91 · El Rinconcillo",
-    misas:[ [LV,"19:00"],[[0],"11:00"],[[0],"12:30"],[[0],"19:00"] ] },
-  { id:"luz", nombre:"Parroquia de Nuestra Señora de la Luz", dir:"C/ Naturópata Diego Prieto, s/n",
-    misas:[ [MaV,"07:00"],[MaV,"18:30"],[[6],"18:30",true],[[0],"10:30"] ] },
-  { id:"saladillo", nombre:"Parroquia de Santa María del Saladillo", dir:"C/ Federico García Lorca, s/n · El Saladillo",
-    misas:[ [LV,"19:00"],[[6],"19:00",true],[[0],"11:00"] ] },
-  { id:"espiritu", nombre:"Parroquia del Espíritu Santo", dir:"C/ Espíritu Santo, 50",
+    nota:"El Obispado da como dirección C/ Patriarca Pérez Rodríguez, 44." },
+  { id:"milagros", nombre:"Nuestra Señora de los Milagros", dir:"Av. Diputación, 91 · El Rinconcillo", tel:"956 653 354",
+    clero:[["Párroco","Juan José Galvín Gil"]],
+    misas:[ [MaV,"19:00"],[[6],"19:00",true],[[0],"11:00"],[[0],"12:30"],[[0],"19:00"] ],
+    nota:"Los lunes no hay misa." },
+  { id:"luz", nombre:"Parroquia de Nuestra Señora de la Luz", dir:"C/ Naturópata Diego Prieto, s/n", tel:"956 602 230",
+    misas:[ [MaV,"07:00"],[MaV,"18:30"],[[6],"18:30",true],[[0],"10:30"] ],
+    dudosa:true, nota:"No aparece en la web del Obispado: horario de horariosmisas.com, sin datos del sacerdote. Los lunes no hay misa." },
+  { id:"saladillo", nombre:"Parroquia de Santa María del Saladillo", dir:"C/ Federico García Lorca, 37 · El Saladillo", tel:"856 710 156",
+    clero:[["Párroco","Anthony Enitame Acuase"]],
+    misas:[ [MaV,"19:00"],[[6],"19:00",true],[[0],"11:00"] ],
+    nota:"Los lunes no hay misa." },
+  { id:"espiritu", nombre:"Parroquia del Espíritu Santo", dir:"C/ Espíritu Santo, 50", tel:"956 601 223",
+    clero:[["Párroco","Crispín Kabeya Kipana"]],
     misas:[ [LV,"19:00"],[[6],"19:00",true],[[0],"11:30"] ] },
-  { id:"micaela", nombre:"Parroquia de Santa María Micaela", dir:"C/ Santa María Micaela, s/n",
-    misas:[ [MaV,"19:00"],[[0],"09:00"],[[0],"11:30"] ] },
-  { id:"agustin", nombre:"Parroquia de San Agustín", dir:"Av. Gesto por la Paz, 10",
-    misas:[ [[0],"11:00"] ] },
+  { id:"micaela", nombre:"Parroquia de Santa María Micaela", dir:"C/ Santa María Micaela, s/n", tel:"956 633 935",
+    clero:[["Administrador parroquial","Pedro Durán Durán"]],
+    misas:[ [[2,4,5],"19:00"],[[6],"19:30",true],[[0],"09:00"],[[0],"12:00"] ],
+    nota:"Lunes y miércoles no hay misa. El Obispado da como dirección C/ Lugo, 51." },
+  { id:"agustin", nombre:"Parroquia de San Agustín", dir:"Av. Gesto por la Paz, 10", tel:"956 605 128",
+    clero:[["Administrador parroquial","Miguel Ángel Ventura Naranjo"],["Adscrito","Francisco Castillo Marchante"]],
+    misas:[ [MaV,"18:30"],[[6],"17:30",true],[[0],"11:00"] ],
+    nota:"Los lunes no hay misa. La del sábado a las 17:30 es para niños." },
 ];
 
 /* =========================================================
@@ -713,6 +744,11 @@ function filtradas(){
 }
 
 // --- utilidades de pintado ---
+function listaClero(ig, explicar){
+  if (!ig.clero) return explicar ? `<div class="clero"><b>Sacerdotes</b><span class="aclara">No hay datos publicados del sacerdote de esta iglesia.</span></div>` : "";
+  return `<div class="clero">${explicar?"<b>Sacerdotes</b>":""}<ul>${ig.clero.map(([c,n])=>`<li><span class="cargo">${esc(c)}:</span> ${esc(n)}</li>`).join("")}</ul>${
+    explicar?`<span class="aclara">El Obispado no publica qué sacerdote celebra cada misa: normalmente se turnan entre los de la parroquia.</span>`:""}</div>`;
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mapa = ig => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ig.nombre + ", " + ig.dir.split("·")[0] + ", Algeciras");
 const CRUZ = `<svg class="cruz" viewBox="0 0 26 36" aria-hidden="true"><path d="M10 0h6v9h10v6H16v21h-6V15H0V9h10z" fill="url(#g-oro)" stroke="#8a6a24" stroke-width=".8"/></svg>`;
@@ -779,7 +815,8 @@ function vistaHora(lista, sinDias){
           <div class="info">
             <div class="nom">${esc(m.ig.nombre)}</div>
             <div class="dir"><a href="${mapa(m.ig)}" target="_blank" rel="noopener" style="color:inherit">${esc(m.ig.dir)}</a></div>
-            <div class="tags">${esSig?`<span class="tag ahora">Próxima</span>`:""}${m.vigilia?`<span class="tag vig">Vigilia dominical</span>`:""}${m.ig.nota?`<details class="conf"><summary class="tag ver" title="${esc(m.ig.nota)}">Confirmar ▾</summary><span class="txt-nota">${esc(m.ig.nota)}</span></details>`:""}</div>
+            ${m.ig.clero ? `<div class="cura">✝ ${esc(m.ig.clero[0][1])}${m.ig.clero.length>1?` <i>y ${m.ig.clero.length-1} más</i>`:""}</div>` : ""}
+            <div class="tags">${esSig?`<span class="tag ahora">Próxima</span>`:""}${m.vigilia?`<span class="tag vig">Vigilia dominical</span>`:""}${m.ig.nota?`<details class="conf"><summary class="tag ver" title="${esc(m.ig.nota)}">${m.ig.dudosa?"Confirmar":"Aviso"} ▾</summary><span class="txt-nota">${esc(m.ig.nota)}</span></details>`:""}</div>
           </div>
           <span class="toca" aria-hidden="true">›</span>
         </article>`;}).join("")}</div>
@@ -801,6 +838,7 @@ function vistaIglesia(lista){
     return `<article class="iglesia" tabindex="0" data-ig="${ig.id}">${CRUZ}
       <h3>${esc(ig.nombre)}</h3>
       <div class="dir">${esc(ig.dir)}</div>
+      ${listaClero(ig)}
       <table>${filas}</table>
       ${ig.nota ? `<div class="nota">✦ ${esc(ig.nota)}</div>` : ""}
       <div class="pie"><button type="button" class="ver-ficha">🗺️ Mapa y calendario</button><a href="${mapa(ig)}" target="_blank" rel="noopener">📍 Cómo llegar</a>${ig.tel ? `<a href="tel:${ig.tel.replace(/\s/g,"")}">✆ ${ig.tel}</a>` : ""}</div>
@@ -871,7 +909,7 @@ function abrirFicha(igId, dia, hora){
   document.getElementById("fi-fotos").href = "https://www.google.com/maps/search/?api=1&query=" + q;
   pintarMapa();
   document.getElementById("fi-repetir").checked = false;
-  document.getElementById("fi-extra").innerHTML =
+  document.getElementById("fi-extra").innerHTML = listaClero(ig, true) +
     (ig.nota ? `<div class="nota">✦ ${esc(ig.nota)}</div>` : "") +
     (ig.tel ? `<div class="tel"><a href="tel:${ig.tel.replace(/\s/g,"")}">✆ Llamar a la parroquia: ${ig.tel}</a></div>` : "");
   pintarFicha();
