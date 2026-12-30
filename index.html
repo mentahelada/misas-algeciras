@@ -564,7 +564,7 @@
 
   <div class="aviso">
     <b>✦ Ten en cuenta</b><br>
-    Son los horarios de <b>invierno</b> (revisados el 11 de diciembre de 2026 en la web del Obispado). Junto a cada misa sale el párroco o encargado de la iglesia: el Obispado no publica qué sacerdote celebra cada misa. En verano muchas parroquias retrasan la misa de la tarde (normalmente una hora), y en festivos, Navidad o Semana Santa
+    Son los horarios de <b>invierno</b> (revisados el 11 de diciembre de 2026 en la web del Obispado y corregidos el 28 de diciembre con los datos de las parroquias). Junto a cada misa sale el párroco o encargado de la iglesia: el Obispado no publica qué sacerdote celebra cada misa. En verano muchas parroquias retrasan la misa de la tarde (normalmente una hora), y en festivos, Navidad o Semana Santa
     pueden cambiar. Las misas de sábado por la tarde (marcadas como <i>vigilia</i>) cuentan como misa dominical.
     Los datos están sacados de <a href="https://misas.com.es/algeciras" target="_blank" rel="noopener">misas.com.es</a>,
     <a href="https://buscarmisas.es/andalucia/algeciras/" target="_blank" rel="noopener">buscarmisas.es</a>,
@@ -613,18 +613,19 @@ const IGLESIAS = [
     misas:[ [LV,"20:00"],[[6],"09:00"],[[6],"20:00",true],[[0],"12:00"],[[0],"20:00"] ] },
   { id:"jose", nombre:"Parroquia de San José", dir:"C/ del Palmito, 6", tel:"956 665 793",
     clero:[["Administrador parroquial","Daniel Díaz Sáenz"]],
-    misas:[ [LV,"19:00"],[[6],"17:30",true],[[6],"19:00",true],[[0],"11:00"] ],
-    nota:"La misa del sábado a las 17:30 es la de los catecúmenos." },
+    misas:[ [MaV,"07:00"],[MaV,"19:00"],[[6],"19:00",true],[[0],"10:30"] ],
+    nota:"Los lunes no hay misa." },
   { id:"antonio", nombre:"Parroquia de San Antonio de Padua", dir:"Plaza de la Constitución, 1", tel:"956 667 287",
     clero:[["Párroco","Juan Carlos Ruiz Pizarro"]],
     misas:[ [[1,3,4,5],"19:00"],[[6],"19:00",true],[[0],"10:00"],[[0],"12:00"] ],
     nota:"Los martes no hay misa. Los jueves, Hora Santa de 19:45 a 20:45." },
   { id:"miguel", nombre:"Parroquia de San Miguel Arcángel", dir:"C/ La Granja, 1", tel:"956 660 671",
     clero:[["Administrador parroquial","Daniel Díaz Sáenz"]],
-    misas:[ [LV,"07:00"],[LV,"19:00"],[[6],"19:00",true],[[0],"12:00"] ] },
+    misas:[ [[6],"18:00",true],[[0],"12:00"] ],
+    nota:"Las misas son en los salones parroquiales. De lunes a viernes no hay misa." },
   { id:"pedro", nombre:"San Pedro y San Francisco Javier", dir:"C/ General Marina, s/n", tel:"956 602 130",
     clero:[["Administrador parroquial","Mario León Parra García"]],
-    misas:[ [MaV,"18:00"],[[6],"19:00",true],[[0],"11:00"] ],
+    misas:[ [MaV,"19:00"],[[6],"19:00",true],[[0],"11:00"] ],
     nota:"Los lunes no hay misa." },
   { id:"corpus", nombre:"Parroquia del Santísimo Corpus Christi", dir:"C/ Jacinto Benavente, 9", tel:"956 660 075",
     clero:[["Párroco","Antonio Jesús Garrido Rodríguez"]],
@@ -639,8 +640,8 @@ const IGLESIAS = [
     misas:[ [MaV,"19:00"],[[6],"19:00",true],[[0],"11:00"],[[0],"12:30"],[[0],"19:00"] ],
     nota:"Los lunes no hay misa." },
   { id:"luz", nombre:"Parroquia de Nuestra Señora de la Luz", dir:"C/ Naturópata Diego Prieto, s/n", tel:"956 602 230",
-    misas:[ [MaV,"07:00"],[MaV,"18:30"],[[6],"18:30",true],[[0],"10:30"] ],
-    dudosa:true, nota:"No aparece en la web del Obispado: horario de horariosmisas.com, sin datos del sacerdote. Los lunes no hay misa." },
+    misas:[ [[6],"18:00",true],[[0],"10:30"] ],
+    nota:"De lunes a viernes no hay misa." },
   { id:"saladillo", nombre:"Parroquia de Santa María del Saladillo", dir:"C/ Federico García Lorca, 37 · El Saladillo", tel:"856 710 156",
     clero:[["Párroco","Anthony Enitame Acuase"]],
     misas:[ [MaV,"19:00"],[[6],"19:00",true],[[0],"11:00"] ],
@@ -654,8 +655,10 @@ const IGLESIAS = [
     nota:"Lunes y miércoles no hay misa. El Obispado da como dirección C/ Lugo, 51." },
   { id:"agustin", nombre:"Parroquia de San Agustín", dir:"Av. Gesto por la Paz, 10", tel:"956 605 128",
     clero:[["Administrador parroquial","Miguel Ángel Ventura Naranjo"],["Adscrito","Francisco Castillo Marchante"]],
-    misas:[ [MaV,"18:30"],[[6],"17:30",true],[[0],"11:00"] ],
-    nota:"Los lunes no hay misa. La del sábado a las 17:30 es para niños." },
+    misas:[ [[2,4],"18:00"],[[6],"18:00",true],[[0],"11:00"] ],
+    nota:"Lunes, miércoles y viernes no hay misa." },
+  { id:"asilo", nombre:"Asilo de San José", dir:"Algeciras",
+    misas:[ [TODOS,"09:30"] ] },
 ];
 
 /* =========================================================
